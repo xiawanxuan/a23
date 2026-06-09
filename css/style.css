@@ -1,0 +1,497 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    font-family: 'Microsoft YaHei', 'PingFang SC', 'SimHei', sans-serif;
+    background: #000;
+    color: #fff;
+}
+
+#app {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(ellipse at center, #0a0a1a 0%, #000000 70%);
+}
+
+#starMapCanvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    cursor: grab;
+}
+
+#starMapCanvas:active {
+    cursor: grabbing;
+}
+
+.title-bar {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    text-align: center;
+    padding: 20px;
+    z-index: 5;
+    pointer-events: none;
+}
+
+.title-bar h1 {
+    font-size: 28px;
+    font-weight: 600;
+    background: linear-gradient(135deg, #ffd700, #ffaa00, #ffd700);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    letter-spacing: 4px;
+    text-shadow: 0 0 30px rgba(255, 200, 0, 0.3);
+}
+
+.title-bar .subtitle {
+    font-size: 14px;
+    color: rgba(255, 200, 100, 0.7);
+    margin-top: 5px;
+    letter-spacing: 8px;
+}
+
+#controls {
+    position: absolute;
+    top: 100px;
+    left: 20px;
+    background: rgba(10, 15, 30, 0.85);
+    border: 1px solid rgba(255, 180, 80, 0.3);
+    border-radius: 8px;
+    padding: 16px;
+    z-index: 10;
+    backdrop-filter: blur(12px);
+    min-width: 240px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 200, 100, 0.1);
+}
+
+.control-group {
+    margin-bottom: 16px;
+}
+
+.control-group:last-child {
+    margin-bottom: 0;
+}
+
+.group-title {
+    display: block;
+    font-size: 14px;
+    margin-bottom: 8px;
+    color: #ffcc66;
+    font-weight: 500;
+    border-bottom: 1px solid rgba(255, 200, 100, 0.2);
+    padding-bottom: 4px;
+}
+
+.control-group label {
+    display: block;
+    font-size: 13px;
+    margin-bottom: 6px;
+    color: #a0c0ff;
+}
+
+#fovValue {
+    color: #ffcc00;
+    font-weight: bold;
+}
+
+input[type="range"] {
+    width: 100%;
+    height: 4px;
+    -webkit-appearance: none;
+    background: rgba(255, 200, 100, 0.2);
+    border-radius: 2px;
+    outline: none;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #ffcc66, #ff9933);
+    cursor: pointer;
+    box-shadow: 0 0 8px rgba(255, 180, 50, 0.6);
+}
+
+input[type="range"]::-moz-range-thumb {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #ffcc66, #ff9933);
+    cursor: pointer;
+    border: none;
+    box-shadow: 0 0 8px rgba(255, 180, 50, 0.6);
+}
+
+.instrument-buttons {
+    display: flex;
+    gap: 8px;
+}
+
+.instrument-buttons button {
+    flex: 1;
+    padding: 8px 12px;
+    background: rgba(50, 60, 90, 0.5);
+    border: 1px solid rgba(255, 180, 80, 0.3);
+    color: #aabbee;
+    font-size: 14px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-family: inherit;
+}
+
+.instrument-buttons button:hover {
+    background: rgba(255, 180, 80, 0.2);
+    border-color: rgba(255, 180, 80, 0.6);
+    color: #ffcc66;
+}
+
+.instrument-buttons button.active {
+    background: linear-gradient(135deg, rgba(255, 180, 80, 0.3), rgba(255, 120, 50, 0.3));
+    border-color: #ffaa33;
+    color: #ffd700;
+    box-shadow: 0 0 10px rgba(255, 180, 50, 0.3);
+}
+
+.control-group button {
+    padding: 6px 12px;
+    margin-right: 6px;
+    margin-bottom: 6px;
+    background: rgba(40, 50, 80, 0.5);
+    border: 1px solid rgba(100, 150, 200, 0.3);
+    color: #aaccee;
+    font-size: 12px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-family: inherit;
+}
+
+.control-group button:hover {
+    background: rgba(70, 100, 160, 0.4);
+    border-color: rgba(100, 150, 200, 0.6);
+    color: #fff;
+}
+
+.control-group button.active {
+    background: rgba(80, 140, 220, 0.4);
+    border-color: #5a9eff;
+    color: #7fbbff;
+    box-shadow: 0 0 8px rgba(90, 158, 255, 0.3);
+}
+
+#infoPanel {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    width: 300px;
+    background: rgba(10, 15, 30, 0.9);
+    border: 1px solid rgba(255, 180, 80, 0.3);
+    border-radius: 8px;
+    z-index: 20;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+}
+
+#infoPanel.hidden {
+    display: none;
+}
+
+.info-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 16px;
+    border-bottom: 1px solid rgba(255, 180, 80, 0.2);
+}
+
+.info-header h3 {
+    font-size: 16px;
+    color: #ffcc66;
+}
+
+#closeInfo {
+    background: none;
+    border: none;
+    color: #888;
+    font-size: 24px;
+    cursor: pointer;
+    padding: 0;
+    width: 24px;
+    height: 24px;
+    line-height: 1;
+    transition: color 0.2s;
+}
+
+#closeInfo:hover {
+    color: #fff;
+}
+
+.info-content {
+    padding: 12px 16px;
+}
+
+.info-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 6px 0;
+    font-size: 13px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.info-row:last-child {
+    border-bottom: none;
+}
+
+.info-label {
+    color: #88aacc;
+}
+
+#mansionLegend {
+    position: absolute;
+    bottom: 50px;
+    left: 20px;
+    background: rgba(10, 15, 30, 0.85);
+    border: 1px solid rgba(255, 180, 80, 0.2);
+    border-radius: 8px;
+    padding: 12px 16px;
+    z-index: 10;
+    backdrop-filter: blur(10px);
+}
+
+.legend-title {
+    font-size: 13px;
+    color: #ffcc66;
+    margin-bottom: 8px;
+    font-weight: 500;
+}
+
+.legend-groups {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.legend-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    color: #aaccee;
+}
+
+.legend-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    box-shadow: 0 0 6px currentColor;
+}
+
+#statusBar {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 8px 16px;
+    background: rgba(5, 10, 20, 0.8);
+    border-top: 1px solid rgba(255, 180, 80, 0.2);
+    font-size: 12px;
+    color: #88aacc;
+    display: flex;
+    gap: 24px;
+    z-index: 10;
+    justify-content: center;
+}
+
+.instructions {
+    position: absolute;
+    bottom: 50px;
+    right: 20px;
+    z-index: 10;
+}
+
+.instructions p {
+    font-size: 12px;
+    color: rgba(255, 200, 100, 0.6);
+    background: rgba(10, 15, 30, 0.8);
+    padding: 8px 14px;
+    border-radius: 6px;
+    border: 1px solid rgba(255, 180, 80, 0.2);
+    backdrop-filter: blur(8px);
+}
+
+.label-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 5;
+}
+
+.star-label {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    font-size: 12px;
+    font-weight: 500;
+    pointer-events: auto;
+    cursor: pointer;
+    text-shadow: 0 0 4px rgba(0, 0, 0, 0.9), 0 0 8px rgba(0, 0, 0, 0.5);
+    padding: 2px 6px;
+    border-radius: 3px;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+    user-select: none;
+}
+
+.star-label:hover {
+    transform: translate(-50%, -50%) scale(1.15);
+    text-shadow: 0 0 6px rgba(0, 0, 0, 0.9), 0 0 12px currentColor;
+}
+
+.mansion-label {
+    font-size: 11px;
+    opacity: 0.85;
+}
+
+.enclosure-label {
+    font-size: 13px;
+    font-weight: 600;
+    opacity: 0.95;
+}
+
+.tooltip {
+    position: absolute;
+    background: rgba(10, 15, 30, 0.95);
+    color: #fff;
+    padding: 6px 12px;
+    border-radius: 4px;
+    font-size: 13px;
+    pointer-events: none;
+    z-index: 100;
+    border: 1px solid rgba(255, 180, 80, 0.4);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+    white-space: nowrap;
+}
+
+.tooltip.hidden {
+    display: none;
+}
+
+.star-popup {
+    position: absolute;
+    background: linear-gradient(145deg, rgba(15, 20, 40, 0.98), rgba(10, 15, 30, 0.98));
+    border: 1px solid rgba(255, 180, 80, 0.4);
+    border-radius: 10px;
+    width: 280px;
+    z-index: 100;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.7), 0 0 20px rgba(255, 180, 80, 0.1);
+    backdrop-filter: blur(15px);
+    overflow: hidden;
+}
+
+.star-popup.hidden {
+    display: none;
+}
+
+.popup-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 18px;
+    background: linear-gradient(90deg, rgba(255, 150, 50, 0.15), rgba(255, 200, 100, 0.05));
+    border-bottom: 1px solid rgba(255, 180, 80, 0.2);
+}
+
+.popup-header h3 {
+    font-size: 16px;
+    color: #ffd700;
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+
+.popup-close {
+    background: none;
+    border: none;
+    color: #888;
+    font-size: 22px;
+    cursor: pointer;
+    padding: 0;
+    width: 20px;
+    height: 20px;
+    line-height: 1;
+    transition: all 0.2s ease;
+}
+
+.popup-close:hover {
+    color: #ff6666;
+    transform: scale(1.1);
+}
+
+.popup-content {
+    padding: 14px 18px;
+}
+
+.popup-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 5px 0;
+    font-size: 13px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+.popup-row:last-of-type {
+    border-bottom: none;
+}
+
+.popup-label {
+    color: #7799bb;
+}
+
+.popup-description {
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid rgba(255, 180, 80, 0.15);
+    font-size: 12px;
+    color: #99bbdd;
+    line-height: 1.6;
+}
+
+@media (max-width: 768px) {
+    .title-bar h1 {
+        font-size: 20px;
+        letter-spacing: 2px;
+    }
+
+    .title-bar .subtitle {
+        font-size: 12px;
+        letter-spacing: 4px;
+    }
+
+    #controls {
+        top: 70px;
+        left: 10px;
+        min-width: 180px;
+        padding: 12px;
+    }
+
+    .star-popup {
+        width: 240px;
+    }
+
+    #mansionLegend {
+        display: none;
+    }
+}

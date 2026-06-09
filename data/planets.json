@@ -1,0 +1,137 @@
+[
+    {
+        "id": "mercury",
+        "name": "水星",
+        "latinName": "Mercury",
+        "type": "planet",
+        "radius": 2439.7,
+        "color": [0.8, 0.7, 0.6],
+        "orbit": {
+            "semiMajorAxis": 0.387,
+            "eccentricity": 0.2056,
+            "inclination": 7.005,
+            "ascendingNode": 48.331,
+            "argPerihelion": 29.124,
+            "meanAnomaly": 174.796
+        },
+        "rotationPeriod": 58.646,
+        "magnitude": -1.9,
+        "albedo": 0.106
+    },
+    {
+        "id": "venus",
+        "name": "金星",
+        "latinName": "Venus",
+        "type": "planet",
+        "radius": 6051.8,
+        "color": [1.0, 0.9, 0.7],
+        "orbit": {
+            "semiMajorAxis": 0.723,
+            "eccentricity": 0.0067,
+            "inclination": 3.3947,
+            "ascendingNode": 76.680,
+            "argPerihelion": 54.884,
+            "meanAnomaly": 50.115
+        },
+        "rotationPeriod": -243.018,
+        "magnitude": -4.89,
+        "albedo": 0.65
+    },
+    {
+        "id": "mars",
+        "name": "火星",
+        "latinName": "Mars",
+        "type": "planet",
+        "radius": 3389.5,
+        "color": [1.0, 0.4, 0.2],
+        "orbit": {
+            "semiMajorAxis": 1.524,
+            "eccentricity": 0.0934,
+            "inclination": 1.8506,
+            "ascendingNode": 49.558,
+            "argPerihelion": 286.502,
+            "meanAnomaly": 19.373
+        },
+        "rotationPeriod": 1.02595675,
+        "magnitude": -2.94,
+        "albedo": 0.15
+    },
+    {
+        "id": "jupiter",
+        "name": "木星",
+        "latinName": "Jupiter",
+        "type": "planet",
+        "radius": 69911,
+        "color": [0.9, 0.8, 0.6],
+        "orbit": {
+            "semiMajorAxis": 5.203,
+            "eccentricity": 0.0484,
+            "inclination": 1.304,
+            "ascendingNode": 100.492,
+            "argPerihelion": 273.867,
+            "meanAnomaly": 20.020
+        },
+        "rotationPeriod": 0.41354,
+        "magnitude": -2.94,
+        "albedo": 0.52
+    },
+    {
+        "id": "saturn",
+        "name": "土星",
+        "latinName": "Saturn",
+        "type": "planet",
+        "radius": 58232,
+        "color": [0.95, 0.9, 0.7],
+        "orbit": {
+            "semiMajorAxis": 9.537,
+            "eccentricity": 0.0539,
+            "inclination": 2.485,
+            "ascendingNode": 113.642,
+            "argPerihelion": 339.391,
+            "meanAnomaly": 317.020
+        },
+        "rotationPeriod": 0.44401,
+        "hasRings": true,
+        "magnitude": -0.24,
+        "albedo": 0.47
+    },
+    {
+        "id": "uranus",
+        "name": "天王星",
+        "latinName": "Uranus",
+        "type": "planet",
+        "radius": 25362,
+        "color": [0.7, 0.9, 0.95],
+        "orbit": {
+            "semiMajorAxis": 19.191,
+            "eccentricity": 0.04726,
+            "inclination": 0.772,
+            "ascendingNode": 74.006,
+            "argPerihelion": 96.998857,
+            "meanAnomaly": 142.237064
+        },
+        "rotationPeriod": -0.71833,
+        "hasRings": true,
+        "magnitude": 5.41,
+        "albedo": 0.51
+    },
+    {
+        "id": "neptune",
+        "name": "海王星",
+        "latinName": "Neptune",
+        "type": "planet",
+        "radius": 24622,
+        "color": [0.4, 0.5, 0.9],
+        "orbit": {
+            "semiMajorAxis": 30.069,
+            "eccentricity": 0.00858,
+            "inclination": 1.769,
+            "ascendingNode": 131.784,
+            "argPerihelion": 276.336,
+            "meanAnomaly": 304.880
+        },
+        "rotationPeriod": 0.6713,
+        "magnitude": 7.78,
+        "albedo": 0.41
+    }
+]

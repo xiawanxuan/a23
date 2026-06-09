@@ -1,0 +1,449 @@
+{
+  "threeEnclosures": [
+    {
+      "id": "ziwei",
+      "name": "紫微垣",
+      "latinName": "Purple Forbidden Enclosure",
+      "description": "紫微垣位于北天中央，又称中宫，是天帝居住的地方，象征皇宫。",
+      "stars": [
+        { "starId": 35, "role": "北极星" },
+        { "starId": 36, "role": "帝星" },
+        { "starId": 37, "role": "太子" },
+        { "starId": 41, "role": "左枢" },
+        { "starId": 42, "role": "右枢" }
+      ],
+      "lines": [
+        [35, 36],
+        [36, 37],
+        [35, 41],
+        [35, 42]
+      ],
+      "boundary": [
+        { "ra": 0, "dec": 90 },
+        { "ra": 6, "dec": 80 },
+        { "ra": 12, "dec": 70 },
+        { "ra": 18, "dec": 75 },
+        { "ra": 24, "dec": 85 }
+      ],
+      "color": [0.9, 0.7, 0.3],
+      "position": { "ra": 2.5, "dec": 80 }
+    },
+    {
+      "id": "taiwei",
+      "name": "太微垣",
+      "latinName": "Supreme Palace Enclosure",
+      "description": "太微垣位于紫微垣东北，象征朝廷，是处理政务的地方。",
+      "stars": [
+        { "starId": 44, "role": "右垣" },
+        { "starId": 20, "role": "五帝座一" }
+      ],
+      "lines": [
+        [44, 20]
+      ],
+      "boundary": [
+        { "ra": 9, "dec": 30 },
+        { "ra": 14, "dec": 30 },
+        { "ra": 14, "dec": 10 },
+        { "ra": 9, "dec": 5 }
+      ],
+      "color": [0.5, 0.8, 0.9],
+      "position": { "ra": 11.5, "dec": 20 }
+    },
+    {
+      "id": "tianshi",
+      "name": "天市垣",
+      "latinName": "Heavenly Market Enclosure",
+      "description": "天市垣位于紫微垣东南，象征集贸市场，是天子率诸侯幸都市之所。",
+      "stars": [
+        { "starId": 5, "role": "织女" },
+        { "starId": 12, "role": "河鼓二" }
+      ],
+      "lines": [
+        [5, 12]
+      ],
+      "boundary": [
+        { "ra": 15, "dec": 45 },
+        { "ra": 22, "dec": 45 },
+        { "ra": 22, "dec": 15 },
+        { "ra": 15, "dec": 10 }
+      ],
+      "color": [0.7, 0.5, 0.9],
+      "position": { "ra": 18.5, "dec": 30 }
+    }
+  ],
+
+  "twentyEightMansions": [
+    {
+      "id": "jiao",
+      "name": "角宿",
+      "latinName": "Horn",
+      "mansion": "东方青龙",
+      "mansionOrder": 1,
+      "description": "青龙之角，主造化万物。",
+      "stars": [
+        { "starId": 16, "role": "角宿一" }
+      ],
+      "lines": [],
+      "color": [0.3, 0.9, 0.5],
+      "position": { "ra": 13.4, "dec": -11 }
+    },
+    {
+      "id": "kang",
+      "name": "亢宿",
+      "latinName": "Neck",
+      "mansion": "东方青龙",
+      "mansionOrder": 2,
+      "description": "青龙之颈，主疾病。",
+      "stars": [],
+      "lines": [],
+      "color": [0.3, 0.9, 0.5],
+      "position": { "ra": 14.5, "dec": -5 }
+    },
+    {
+      "id": "di",
+      "name": "氐宿",
+      "latinName": "Root",
+      "mansion": "东方青龙",
+      "mansionOrder": 3,
+      "description": "青龙之前蹄，主天时。",
+      "stars": [
+        { "starId": 50, "role": "氐宿一" }
+      ],
+      "lines": [],
+      "color": [0.3, 0.9, 0.5],
+      "position": { "ra": 14.8, "dec": -16 }
+    },
+    {
+      "id": "fang",
+      "name": "房宿",
+      "latinName": "Room",
+      "mansion": "东方青龙",
+      "mansionOrder": 4,
+      "description": "青龙之腹，主布政之官。",
+      "stars": [
+        { "starId": 49, "role": "房宿四" }
+      ],
+      "lines": [],
+      "color": [0.3, 0.9, 0.5],
+      "position": { "ra": 16.0, "dec": -19 }
+    },
+    {
+      "id": "xin",
+      "name": "心宿",
+      "latinName": "Heart",
+      "mansion": "东方青龙",
+      "mansionOrder": 5,
+      "description": "青龙之心，天王之位，主天下之赏罚。",
+      "stars": [
+        { "starId": 15, "role": "心宿二" }
+      ],
+      "lines": [],
+      "color": [0.3, 0.9, 0.5],
+      "position": { "ra": 16.5, "dec": -26 }
+    },
+    {
+      "id": "wei",
+      "name": "尾宿",
+      "latinName": "Tail",
+      "mansion": "东方青龙",
+      "mansionOrder": 6,
+      "description": "青龙之尾，主后宫。",
+      "stars": [
+        { "starId": 48, "role": "尾宿五" }
+      ],
+      "lines": [],
+      "color": [0.3, 0.9, 0.5],
+      "position": { "ra": 17.2, "dec": -43 }
+    },
+    {
+      "id": "ji",
+      "name": "箕宿",
+      "latinName": "Winnowing Basket",
+      "mansion": "东方青龙",
+      "mansionOrder": 7,
+      "description": "青龙之尾末，主口舌，主后妃。",
+      "stars": [
+        { "starId": 47, "role": "箕宿三" }
+      ],
+      "lines": [],
+      "color": [0.3, 0.9, 0.5],
+      "position": { "ra": 19.6, "dec": -30 }
+    },
+    {
+      "id": "dou",
+      "name": "斗宿",
+      "latinName": "Dipper",
+      "mansion": "北方玄武",
+      "mansionOrder": 1,
+      "description": "玄武之蛇头，主斟量。",
+      "stars": [
+        { "starId": 45, "role": "斗宿四" },
+        { "starId": 46, "role": "斗宿六" }
+      ],
+      "lines": [
+        [45, 46]
+      ],
+      "color": [0.3, 0.7, 0.9],
+      "position": { "ra": 19.0, "dec": -28 }
+    },
+    {
+      "id": "niu",
+      "name": "牛宿",
+      "latinName": "Ox",
+      "mansion": "北方玄武",
+      "mansionOrder": 2,
+      "description": "玄武之身，主牺牲之事。",
+      "stars": [
+        { "starId": 12, "role": "河鼓二" }
+      ],
+      "lines": [],
+      "color": [0.3, 0.7, 0.9],
+      "position": { "ra": 19.8, "dec": 9 }
+    },
+    {
+      "id": "nu",
+      "name": "女宿",
+      "latinName": "Girl",
+      "mansion": "北方玄武",
+      "mansionOrder": 3,
+      "description": "玄武之身，主布帛裁制。",
+      "stars": [],
+      "lines": [],
+      "color": [0.3, 0.7, 0.9],
+      "position": { "ra": 20.5, "dec": -5 }
+    },
+    {
+      "id": "xu",
+      "name": "虚宿",
+      "latinName": "Emptiness",
+      "mansion": "北方玄武",
+      "mansionOrder": 4,
+      "description": "玄武之身，主冢祀，主哭泣。",
+      "stars": [],
+      "lines": [],
+      "color": [0.3, 0.7, 0.9],
+      "position": { "ra": 21.5, "dec": -5 }
+    },
+    {
+      "id": "wei2",
+      "name": "危宿",
+      "latinName": "Rooftop",
+      "mansion": "北方玄武",
+      "mansionOrder": 5,
+      "description": "玄武之身，主架屋，主天市。",
+      "stars": [],
+      "lines": [],
+      "color": [0.3, 0.7, 0.9],
+      "position": { "ra": 22.5, "dec": 0 }
+    },
+    {
+      "id": "shi",
+      "name": "室宿",
+      "latinName": "Encampment",
+      "mansion": "北方玄武",
+      "mansionOrder": 6,
+      "description": "玄武之身，主宫室。",
+      "stars": [],
+      "lines": [],
+      "color": [0.3, 0.7, 0.9],
+      "position": { "ra": 23.5, "dec": 20 }
+    },
+    {
+      "id": "bi",
+      "name": "壁宿",
+      "latinName": "Wall",
+      "mansion": "北方玄武",
+      "mansionOrder": 7,
+      "description": "玄武之身，主文章，主图书。",
+      "stars": [],
+      "lines": [],
+      "color": [0.3, 0.7, 0.9],
+      "position": { "ra": 0.5, "dec": 25 }
+    },
+    {
+      "id": "kui",
+      "name": "奎宿",
+      "latinName": "Legs",
+      "mansion": "西方白虎",
+      "mansionOrder": 1,
+      "description": "白虎之足，主武库。",
+      "stars": [],
+      "lines": [],
+      "color": [0.9, 0.5, 0.3],
+      "position": { "ra": 1.5, "dec": 35 }
+    },
+    {
+      "id": "lou",
+      "name": "娄宿",
+      "latinName": "Bond",
+      "mansion": "西方白虎",
+      "mansionOrder": 2,
+      "description": "白虎之身，主苑牧，主牺牲。",
+      "stars": [],
+      "lines": [],
+      "color": [0.9, 0.5, 0.3],
+      "position": { "ra": 2.5, "dec": 28 }
+    },
+    {
+      "id": "wei3",
+      "name": "胃宿",
+      "latinName": "Stomach",
+      "mansion": "西方白虎",
+      "mansionOrder": 3,
+      "description": "白虎之身，主仓廪。",
+      "stars": [],
+      "lines": [],
+      "color": [0.9, 0.5, 0.3],
+      "position": { "ra": 3.5, "dec": 25 }
+    },
+    {
+      "id": "mao",
+      "name": "昴宿",
+      "latinName": "Hairy Head",
+      "mansion": "西方白虎",
+      "mansionOrder": 4,
+      "description": "白虎之身，主髦头，主狱事。",
+      "stars": [],
+      "lines": [],
+      "color": [0.9, 0.5, 0.3],
+      "position": { "ra": 3.8, "dec": 24 }
+    },
+    {
+      "id": "bi2",
+      "name": "毕宿",
+      "latinName": "Net",
+      "mansion": "西方白虎",
+      "mansionOrder": 5,
+      "description": "白虎之身，主弋猎。",
+      "stars": [
+        { "starId": 14, "role": "毕宿五" }
+      ],
+      "lines": [],
+      "color": [0.9, 0.5, 0.3],
+      "position": { "ra": 4.6, "dec": 16 }
+    },
+    {
+      "id": "zi",
+      "name": "觜宿",
+      "latinName": "Turtle Beak",
+      "mansion": "西方白虎",
+      "mansionOrder": 6,
+      "description": "白虎之口，主军旅。",
+      "stars": [],
+      "lines": [],
+      "color": [0.9, 0.5, 0.3],
+      "position": { "ra": 5.5, "dec": 8 }
+    },
+    {
+      "id": "shen",
+      "name": "参宿",
+      "latinName": "Three Stars",
+      "mansion": "西方白虎",
+      "mansionOrder": 7,
+      "description": "白虎之身，主斩刈。",
+      "stars": [
+        { "starId": 7, "role": "参宿七" },
+        { "starId": 9, "role": "参宿四" },
+        { "starId": 24, "role": "参宿五" },
+        { "starId": 25, "role": "参宿三" },
+        { "starId": 26, "role": "参宿二" },
+        { "starId": 27, "role": "参宿一" }
+      ],
+      "lines": [
+        [24, 9],
+        [9, 26],
+        [26, 25],
+        [25, 27],
+        [27, 7],
+        [7, 24],
+        [26, 27]
+      ],
+      "color": [0.9, 0.5, 0.3],
+      "position": { "ra": 5.7, "dec": 0 }
+    },
+    {
+      "id": "jing",
+      "name": "井宿",
+      "latinName": "Well",
+      "mansion": "南方朱雀",
+      "mansionOrder": 1,
+      "description": "朱雀之首，主水事。",
+      "stars": [],
+      "lines": [],
+      "color": [0.9, 0.3, 0.5],
+      "position": { "ra": 7.0, "dec": 10 }
+    },
+    {
+      "id": "gui",
+      "name": "鬼宿",
+      "latinName": "Ghost",
+      "mansion": "南方朱雀",
+      "mansionOrder": 2,
+      "description": "朱雀之眼，主祠事。",
+      "stars": [],
+      "lines": [],
+      "color": [0.9, 0.3, 0.5],
+      "position": { "ra": 8.5, "dec": 18 }
+    },
+    {
+      "id": "liu",
+      "name": "柳宿",
+      "latinName": "Willow",
+      "mansion": "南方朱雀",
+      "mansionOrder": 3,
+      "description": "朱雀之喙，主草木。",
+      "stars": [],
+      "lines": [],
+      "color": [0.9, 0.3, 0.5],
+      "position": { "ra": 9.5, "dec": 12 }
+    },
+    {
+      "id": "xing",
+      "name": "星宿",
+      "latinName": "Star",
+      "mansion": "南方朱雀",
+      "mansionOrder": 4,
+      "description": "朱雀之颈，主急事。",
+      "stars": [],
+      "lines": [],
+      "color": [0.9, 0.3, 0.5],
+      "position": { "ra": 10.5, "dec": 5 }
+    },
+    {
+      "id": "zhang",
+      "name": "张宿",
+      "latinName": "Extended Net",
+      "mansion": "南方朱雀",
+      "mansionOrder": 5,
+      "description": "朱雀之嗉，主珍宝。",
+      "stars": [],
+      "lines": [],
+      "color": [0.9, 0.3, 0.5],
+      "position": { "ra": 11.5, "dec": -5 }
+    },
+    {
+      "id": "yi",
+      "name": "翼宿",
+      "latinName": "Wings",
+      "mansion": "南方朱雀",
+      "mansionOrder": 6,
+      "description": "朱雀之翼，主外夷。",
+      "stars": [],
+      "lines": [],
+      "color": [0.9, 0.3, 0.5],
+      "position": { "ra": 12.5, "dec": -15 }
+    },
+    {
+      "id": "zhen",
+      "name": "轸宿",
+      "latinName": "Chariot",
+      "mansion": "南方朱雀",
+      "mansionOrder": 7,
+      "description": "朱雀之尾，主风，主车骑。",
+      "stars": [],
+      "lines": [],
+      "color": [0.9, 0.3, 0.5],
+      "position": { "ra": 13.5, "dec": -20 }
+    }
+  ]
+}

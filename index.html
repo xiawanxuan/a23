@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>古天文仪器交互式复原系统</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div id="app">
+        <canvas id="starMapCanvas"></canvas>
+
+        <div class="title-bar">
+            <h1>古天文仪器交互式复原系统</h1>
+            <p class="subtitle">浑仪 · 简仪 · 三垣二十八宿</p>
+        </div>
+
+        <div id="controls">
+            <div class="control-group">
+                <label class="group-title">仪器切换</label>
+                <div class="instrument-buttons">
+                    <button id="btnArmillary" class="active">浑仪</button>
+                    <button id="btnSimplified">简仪</button>
+                </div>
+            </div>
+
+            <div class="control-group">
+                <label>视场角: <span id="fovValue">60</span>°</label>
+                <input type="range" id="fovSlider" min="10" max="120" value="60" step="1">
+            </div>
+
+            <div class="control-group">
+                <label class="group-title">显示选项</label>
+                <button id="toggleStars" class="active">恒星</button>
+                <button id="toggleConstellationLines" class="active">星官连线</button>
+                <button id="toggleEquator" class="active">赤道</button>
+                <button id="toggleEcliptic" class="active">黄道</button>
+                <button id="toggleGalactic">银道</button>
+                <button id="toggleLabels" class="active">星宿标签</button>
+            </div>
+
+            <div class="control-group">
+                <button id="resetView">重置视图</button>
+                <button id="autoRotate">自动旋转</button>
+            </div>
+        </div>
+
+        <div id="infoPanel" class="hidden">
+            <div class="info-header">
+                <h3 id="infoName">天体名称</h3>
+                <button id="closeInfo">×</button>
+            </div>
+            <div class="info-content">
+                <div class="info-row">
+                    <span class="info-label">类型:</span>
+                    <span id="infoType">-</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">赤经:</span>
+                    <span id="infoRA">-</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">赤纬:</span>
+                    <span id="infoDec">-</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">视星等:</span>
+                    <span id="infoMag">-</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">距离:</span>
+                    <span id="infoDistance">-</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">星座:</span>
+                    <span id="infoConstellation">-</span>
+                </div>
+            </div>
+        </div>
+
+        <div id="mansionLegend">
+            <div class="legend-title">二十八宿</div>
+            <div class="legend-groups">
+                <div class="legend-group">
+                    <span class="legend-dot" style="background:#4fe380"></span>
+                    <span>东方青龙</span>
+                </div>
+                <div class="legend-group">
+                    <span class="legend-dot" style="background:#4d9fe6"></span>
+                    <span>北方玄武</span>
+                </div>
+                <div class="legend-group">
+                    <span class="legend-dot" style="background:#e6734d"></span>
+                    <span>西方白虎</span>
+                </div>
+                <div class="legend-group">
+                    <span class="legend-dot" style="background:#e64d73"></span>
+                    <span>南方朱雀</span>
+                </div>
+            </div>
+        </div>
+
+        <div id="statusBar">
+            <span id="statusRA">赤经: --</span>
+            <span id="statusDec">赤纬: --</span>
+            <span id="statusTime">时间: --</span>
+        </div>
+
+        <div class="instructions">
+            <p>🖱️ 拖拽旋转 · 滚轮缩放 · 点击查看详情</p>
+        </div>
+    </div>
+
+    <script type="module" src="js/main.js"></script>
+</body>
+</html>

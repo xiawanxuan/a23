@@ -1,0 +1,247 @@
+[
+    {
+        "id": "Ori",
+        "name": "猎户座",
+        "latinName": "Orion",
+        "stars": [
+            { "id": 7, "label": "参宿七" },
+            { "id": 9, "label": "参宿四" },
+            { "id": 24, "label": "参宿五" },
+            { "id": 25, "label": "参宿三" },
+            { "id": 26, "label": "参宿二" },
+            { "id": 27, "label": "参宿一" }
+        ],
+        "lines": [
+            [24, 9],
+            [9, 26],
+            [26, 25],
+            [25, 27],
+            [27, 7],
+            [7, 24],
+            [26, 27]
+        ],
+        "boundary": [
+            { "ra": 4.5, "dec": 25 },
+            { "ra": 6.5, "dec": 25 },
+            { "ra": 6.5, "dec": -15 },
+            { "ra": 5.5, "dec": -15 },
+            { "ra": 5.5, "dec": -10 },
+            { "ra": 4.5, "dec": -10 }
+        ]
+    },
+    {
+        "id": "UMa",
+        "name": "大熊座",
+        "latinName": "Ursa Major",
+        "stars": [
+            { "id": 28, "label": "天枢" },
+            { "id": 29, "label": "天璇" },
+            { "id": 30, "label": "天玑" },
+            { "id": 31, "label": "天权" },
+            { "id": 32, "label": "玉衡" },
+            { "id": 33, "label": "开阳" },
+            { "id": 34, "label": "摇光" }
+        ],
+        "lines": [
+            [28, 29],
+            [29, 30],
+            [30, 31],
+            [31, 32],
+            [32, 33],
+            [33, 34],
+            [28, 31]
+        ],
+        "boundary": [
+            { "ra": 8, "dec": 75 },
+            { "ra": 15, "dec": 75 },
+            { "ra": 15, "dec": 30 },
+            { "ra": 9, "dec": 30 },
+            { "ra": 8, "dec": 50 }
+        ]
+    },
+    {
+        "id": "UMi",
+        "name": "小熊座",
+        "latinName": "Ursa Minor",
+        "stars": [
+            { "id": 35, "label": "勾陈一" },
+            { "id": 36, "label": "帝星" },
+            { "id": 37, "label": "太子" }
+        ],
+        "lines": [
+            [35, 36],
+            [36, 37]
+        ],
+        "boundary": [
+            { "ra": 0, "dec": 90 },
+            { "ra": 24, "dec": 90 },
+            { "ra": 24, "dec": 65 },
+            { "ra": 0, "dec": 65 }
+        ]
+    },
+    {
+        "id": "Lyr",
+        "name": "天琴座",
+        "latinName": "Lyra",
+        "stars": [
+            { "id": 5, "label": "织女星" },
+            { "id": 40, "label": "渐台二" },
+            { "id": 43, "label": "织女三" }
+        ],
+        "lines": [
+            [5, 40],
+            [40, 43],
+            [43, 5]
+        ],
+        "boundary": [
+            { "ra": 18, "dec": 45 },
+            { "ra": 20, "dec": 45 },
+            { "ra": 20, "dec": 25 },
+            { "ra": 18, "dec": 25 }
+        ]
+    },
+    {
+        "id": "Aql",
+        "name": "天鹰座",
+        "latinName": "Aquila",
+        "stars": [
+            { "id": 12, "label": "河鼓二" },
+            { "id": 38, "label": "牛郎星" },
+            { "id": 39, "label": "河鼓三" }
+        ],
+        "lines": [
+            [38, 12],
+            [12, 39]
+        ],
+        "boundary": [
+            { "ra": 18.5, "dec": 20 },
+            { "ra": 20.5, "dec": 20 },
+            { "ra": 20.5, "dec": -5 },
+            { "ra": 18.5, "dec": -5 }
+        ]
+    },
+    {
+        "id": "Sco",
+        "name": "天蝎座",
+        "latinName": "Scorpius",
+        "stars": [
+            { "id": 15, "label": "心宿二" },
+            { "id": 48, "label": "尾宿五" },
+            { "id": 49, "label": "房宿四" }
+        ],
+        "lines": [
+            [49, 15],
+            [15, 48]
+        ],
+        "boundary": [
+            { "ra": 15.5, "dec": -10 },
+            { "ra": 18, "dec": -10 },
+            { "ra": 18, "dec": -45 },
+            { "ra": 15.5, "dec": -45 }
+        ]
+    },
+    {
+        "id": "CMa",
+        "name": "大犬座",
+        "latinName": "Canis Major",
+        "stars": [
+            { "id": 1, "label": "天狼星" },
+            { "id": 23, "label": "弧矢七" },
+            { "id": 22, "label": "天狼增四" }
+        ],
+        "lines": [
+            [1, 23],
+            [23, 22],
+            [22, 1]
+        ],
+        "boundary": [
+            { "ra": 6, "dec": 0 },
+            { "ra": 7.5, "dec": 0 },
+            { "ra": 7.5, "dec": -35 },
+            { "ra": 6, "dec": -35 }
+        ]
+    },
+    {
+        "id": "Gem",
+        "name": "双子座",
+        "latinName": "Gemini",
+        "stars": [
+            { "id": 17, "label": "北河三" },
+            { "id": 21, "label": "北河二" }
+        ],
+        "lines": [
+            [17, 21]
+        ],
+        "boundary": [
+            { "ra": 6, "dec": 35 },
+            { "ra": 8, "dec": 35 },
+            { "ra": 8, "dec": 10 },
+            { "ra": 6, "dec": 10 }
+        ]
+    },
+    {
+        "id": "Tau",
+        "name": "金牛座",
+        "latinName": "Taurus",
+        "stars": [
+            { "id": 14, "label": "毕宿五" }
+        ],
+        "lines": [],
+        "boundary": [
+            { "ra": 3.5, "dec": 30 },
+            { "ra": 6, "dec": 30 },
+            { "ra": 6, "dec": 0 },
+            { "ra": 3.5, "dec": 0 }
+        ]
+    },
+    {
+        "id": "Leo",
+        "name": "狮子座",
+        "latinName": "Leo",
+        "stars": [
+            { "id": 20, "label": "轩辕十四" }
+        ],
+        "lines": [],
+        "boundary": [
+            { "ra": 9, "dec": 30 },
+            { "ra": 11.5, "dec": 30 },
+            { "ra": 11.5, "dec": 0 },
+            { "ra": 9, "dec": 0 }
+        ]
+    },
+    {
+        "id": "Sgr",
+        "name": "人马座",
+        "latinName": "Sagittarius",
+        "stars": [
+            { "id": 45, "label": "斗宿四" },
+            { "id": 46, "label": "斗宿六" },
+            { "id": 47, "label": "箕宿三" }
+        ],
+        "lines": [
+            [45, 46],
+            [46, 47]
+        ],
+        "boundary": [
+            { "ra": 17.5, "dec": -15 },
+            { "ra": 20.5, "dec": -15 },
+            { "ra": 20.5, "dec": -45 },
+            { "ra": 17.5, "dec": -45 }
+        ]
+    },
+    {
+        "id": "Cyg",
+        "name": "天鹅座",
+        "latinName": "Cygnus",
+        "stars": [
+            { "id": 19, "label": "天津四" }
+        ],
+        "lines": [],
+        "boundary": [
+            { "ra": 19, "dec": 60 },
+            { "ra": 22, "dec": 60 },
+            { "ra": 22, "dec": 35 },
+            { "ra": 19, "dec": 35 }
+        ]
+    }
+]
