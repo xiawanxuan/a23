@@ -105,12 +105,12 @@ class InteractionController {
             if (star) {
                 this.selectedStar = star;
                 if (this.onStarClick) {
-                    this.onStarClick(star, e.clientX, e.clientY);
+                    this.onStarClick(star, x, y);
                 }
             } else {
                 this.selectedStar = null;
                 if (this.onStarClick) {
-                    this.onStarClick(null, e.clientX, e.clientY);
+                    this.onStarClick(null, x, y);
                 }
             }
         }
@@ -184,7 +184,7 @@ class InteractionController {
                         if (star) {
                             this.selectedStar = star;
                             if (this.onStarClick) {
-                                this.onStarClick(star, this.lastX, this.lastY);
+                                this.onStarClick(star, x, y);
                             }
                         }
                     }
@@ -279,13 +279,13 @@ class InteractionController {
         const ndcY = clip[1] / clip[3];
         const ndcZ = clip[2] / clip[3];
 
+        const visible = ndcX >= -1 && ndcX <= 1 && ndcY >= -1 && ndcY <= 1 && ndcZ >= -1 && ndcZ <= 1;
+
         const dpr = window.devicePixelRatio || 1;
         const screenX = (ndcX * 0.5 + 0.5) * renderer.canvas.width / dpr;
         const screenY = (-ndcY * 0.5 + 0.5) * renderer.canvas.height / dpr;
 
-        const visible = ndcZ >= -1 && ndcZ <= 1;
-
-        return { x: screenX, y: screenY, visible };
+        return { x: screenX, y: screenY, visible, z: pos[2] };
     }
 
     _transformPoint(matrix, point) {

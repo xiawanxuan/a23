@@ -125,46 +125,90 @@ class AsterismData {
     }
 
     _buildReferenceLines() {
-        const equatorPositions = [];
-        const equatorColors = [];
-        const segments = 128;
+        const segments = 256;
+        const lineRadius = CELESTIAL_SPHERE_RADIUS * 1.01;
 
-        for (let i = 0; i <= segments; i++) {
-            const angle = (i / segments) * Math.PI * 2;
-            const x = CELESTIAL_SPHERE_RADIUS * Math.cos(angle);
-            const z = CELESTIAL_SPHERE_RADIUS * Math.sin(angle);
-            equatorPositions.push(x, 0, z);
-            equatorColors.push(0.9, 0.5, 0.3);
-        }
-
+        const equatorData = this._createEquatorLine(lineRadius, segments);
         this.equatorLine = {
-            positions: equatorPositions,
-            colors: equatorColors,
+            positions: equatorData.positions,
+            colors: equatorData.colors,
             name: '天赤道'
         };
 
-        const eclipticPositions = [];
-        const eclipticColors = [];
-        const cosObl = Math.cos(ECLIPTIC_OBLIQUITY);
-        const sinObl = Math.sin(ECLIPTIC_OBLIQUITY);
-
-        for (let i = 0; i <= segments; i++) {
-            const angle = (i / segments) * Math.PI * 2;
-            const x = CELESTIAL_SPHERE_RADIUS * Math.cos(angle);
-            const y = CELESTIAL_SPHERE_RADIUS * Math.sin(angle) * sinObl;
-            const z = CELESTIAL_SPHERE_RADIUS * Math.sin(angle) * cosObl;
-            eclipticPositions.push(x, y, z);
-            eclipticColors.push(0.9, 0.9, 0.3);
-        }
-
+        const eclipticData = this._createEclipticLine(lineRadius, segments);
         this.eclipticLine = {
-            positions: eclipticPositions,
-            colors: eclipticColors,
+            positions: eclipticData.positions,
+            colors: eclipticData.colors,
             name: '黄道'
         };
 
-        const galacticPositions = [];
-        const galacticColors = [];
+        const galacticData = this._createGalacticLine(lineRadius, segments);
+        this.galacticLine = {
+            positions: galacticData.positions,
+            colors: galacticData.colors,
+            name: '银道'
+        };
+
+        this.equatorDegreeMarks = this._createEquatorDegreeMarks(lineRadius * 1.01, lineRadius * 1.03);
+        this.eclipticMarkers = this._createEclipticMarkers(lineRadius * 1.04);
+        this.celestialPoles = this._createCelestialPoles(lineRadius * 1.05);
+    }
+
+    _createEquatorLine(radius, segments) {
+        const positions = [];
+        const colors = [];
+
+        for (let i = 0; i <= segments; i++) {
+            const angle = (i / segments) * Math.PI * 2;
+            const x = radius * Math.cos(angle);
+            const z = radius * Math.sin(angle);
+            positions.push(x, 0, z);
+
+            const isQuarter = i % (segments / 4) === 0;
+            if (isQuarter) {
+                colors.push(1.0, 0.7, 0.4);
+            } else {
+                colors.push(0.9, 0.55, 0.35);
+            }
+        }
+
+        return { positions, colors };
+    }
+
+    _createEclipticLine(radius, segments) {
+        const positions = [];
+        const colors = [];
+        const cosObl = Math.cos(ECLIPTIC_OBLIQUITY);
+        const sinObl = Math.sin(ECLIPTIC_OBLIQUITY);
+
+        const solarTerms = [0, 1/24, 2/24, 3/24, 4/24, 5/24, 6/24, 7/24,
+                           8/24, 9/24, 10/24, 11/24, 12/24, 13/24, 14/24, 15/24,
+                           16/24, 17/24, 18/24, 19/24, 20/24, 21/24, 22/24, 23/24];
+
+        for (let i = 0; i <= segments; i++) {
+            const angle = (i / segments) * Math.PI * 2;
+            const x = radius * Math.cos(angle);
+            const y = radius * Math.sin(angle) * sinObl;
+            const z = radius * Math.sin(angle) * cosObl;
+            positions.push(x, y, z);
+
+            const t = i / segments;
+            const isSolsticeEquinox = Math.abs(t - 0) < 0.001 || Math.abs(t - 0.25) < 0.001 ||
+                                     Math.abs(t - 0.5) < 0.001 || Math.abs(t - 0.75) < 0.001;
+
+            if (isSolsticeEquinox) {
+                colors.push(1.0, 1.0, 0.5);
+            } else {
+                colors.push(0.95, 0.85, 0.4);
+            }
+        }
+
+        return { positions, colors };
+    }
+
+    _createGalacticLine(radius, segments) {
+        const positions = [];
+        const colors = [];
         const galCenterRA = hoursToRad(17.75);
         const galCenterDec = degToRad(-28.94);
         const galPoleRA = hoursToRad(12.8);
@@ -183,18 +227,74 @@ class AsterismData {
             const cosA = Math.cos(angle);
             const sinA = Math.sin(angle);
 
-            const x = (perpX * cosA + (galAxisY * perpZ - galAxisZ * perpY) * sinA + galAxisX * (galAxisX * perpX + galAxisY * perpY + galAxisZ * perpZ) * (1 - cosA)) * CELESTIAL_SPHERE_RADIUS;
-            const y = (perpY * cosA + (galAxisZ * perpX - galAxisX * perpZ) * sinA + galAxisY * (galAxisX * perpX + galAxisY * perpY + galAxisZ * perpZ) * (1 - cosA)) * CELESTIAL_SPHERE_RADIUS;
-            const z = (perpZ * cosA + (galAxisX * perpY - galAxisY * perpX) * sinA + galAxisZ * (galAxisX * perpX + galAxisY * perpY + galAxisZ * perpZ) * (1 - cosA)) * CELESTIAL_SPHERE_RADIUS;
+            const x = (perpX * cosA + (galAxisY * perpZ - galAxisZ * perpY) * sinA + galAxisX * (galAxisX * perpX + galAxisY * perpY + galAxisZ * perpZ) * (1 - cosA)) * radius;
+            const y = (perpY * cosA + (galAxisZ * perpX - galAxisX * perpZ) * sinA + galAxisY * (galAxisX * perpX + galAxisY * perpY + galAxisZ * perpZ) * (1 - cosA)) * radius;
+            const z = (perpZ * cosA + (galAxisX * perpY - galAxisY * perpX) * sinA + galAxisZ * (galAxisX * perpX + galAxisY * perpY + galAxisZ * perpZ) * (1 - cosA)) * radius;
 
-            galacticPositions.push(x, y, z);
-            galacticColors.push(0.6, 0.4, 0.8);
+            positions.push(x, y, z);
+            colors.push(0.65, 0.45, 0.85);
         }
 
-        this.galacticLine = {
-            positions: galacticPositions,
-            colors: galacticColors,
-            name: '银道'
+        return { positions, colors };
+    }
+
+    _createEquatorDegreeMarks(innerRadius, outerRadius) {
+        const positions = [];
+        const colors = [];
+
+        for (let deg = 0; deg < 360; deg += 1) {
+            const angle = deg * Math.PI / 180;
+            const isMajor = deg % 30 === 0;
+            const isMedium = deg % 10 === 0;
+
+            const innerR = isMajor ? innerRadius * 0.92 : isMedium ? innerRadius * 0.95 : innerRadius * 0.98;
+            const outerR = outerRadius;
+
+            const x1 = innerR * Math.cos(angle);
+            const z1 = innerR * Math.sin(angle);
+            const x2 = outerR * Math.cos(angle);
+            const z2 = outerR * Math.sin(angle);
+
+            positions.push(x1, 0, z1, x2, 0, z2);
+
+            const color = isMajor ? [1.0, 0.7, 0.4] : [0.7, 0.5, 0.35];
+            colors.push(...color, ...color);
+        }
+
+        return { positions, colors };
+    }
+
+    _createEclipticMarkers(radius) {
+        const markers = [];
+        const cosObl = Math.cos(ECLIPTIC_OBLIQUITY);
+        const sinObl = Math.sin(ECLIPTIC_OBLIQUITY);
+
+        const markerPositions = [
+            { angle: 0, name: '春分点', color: [0.3, 1.0, 0.5] },
+            { angle: Math.PI / 2, name: '夏至点', color: [1.0, 0.4, 0.3] },
+            { angle: Math.PI, name: '秋分点', color: [0.5, 0.7, 1.0] },
+            { angle: Math.PI * 1.5, name: '冬至点', color: [0.7, 0.5, 1.0] }
+        ];
+
+        for (const marker of markerPositions) {
+            const x = radius * Math.cos(marker.angle);
+            const y = radius * Math.sin(marker.angle) * sinObl;
+            const z = radius * Math.sin(marker.angle) * cosObl;
+
+            markers.push({
+                x, y, z,
+                name: marker.name,
+                color: marker.color
+            });
+        }
+
+        return markers;
+    }
+
+    _createCelestialPoles(radius) {
+        return {
+            north: { x: 0, y: radius, z: 0, name: '北天极', color: [1.0, 0.85, 0.4] },
+            south: { x: 0, y: -radius, z: 0, name: '南天极', color: [0.5, 0.7, 1.0] }
         };
     }
 

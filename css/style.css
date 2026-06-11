@@ -469,6 +469,60 @@ input[type="range"]::-moz-range-thumb {
     line-height: 1.6;
 }
 
+@keyframes popupIn {
+    0% {
+        opacity: 0;
+        transform: scale(0.9) translateY(-10px);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+@keyframes fadeIn {
+    0% { opacity: 0; }
+    100% { opacity: 1; }
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.7; }
+}
+
+@keyframes glow {
+    0%, 100% {
+        text-shadow: 0 0 4px rgba(0, 0, 0, 0.9), 0 0 8px rgba(0, 0, 0, 0.5);
+    }
+    50% {
+        text-shadow: 0 0 6px rgba(0, 0, 0, 0.9), 0 0 12px currentColor;
+    }
+}
+
+.star-popup {
+    animation: popupIn 0.2s ease-out;
+}
+
+.enclosure-label {
+    animation: glow 3s ease-in-out infinite;
+}
+
+#controls {
+    animation: fadeIn 0.5s ease-out;
+}
+
+.title-bar h1 {
+    animation: pulse 4s ease-in-out infinite;
+}
+
+.tooltip {
+    transition: opacity 0.15s ease;
+}
+
+.star-label {
+    transition: transform 0.15s ease, opacity 0.15s ease;
+}
+
 @media (max-width: 768px) {
     .title-bar h1 {
         font-size: 20px;

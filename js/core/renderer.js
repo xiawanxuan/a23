@@ -19,7 +19,7 @@ const vertexShaderSource = `#version 300 es
 `;
 
 const fragmentShaderSource = `#version 300 es
-    precision highp float;
+    precision mediump float;
 
     in vec3 vColor;
     out vec4 fragColor;
@@ -66,7 +66,7 @@ const lineVertexShaderSource = `#version 300 es
 `;
 
 const lineFragmentShaderSource = `#version 300 es
-    precision highp float;
+    precision mediump float;
 
     in vec3 vColor;
     out vec4 fragColor;
@@ -356,24 +356,30 @@ class Renderer {
         gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(positions), gl.STATIC_DRAW);
 
         const positionLoc = gl.getAttribLocation(this.pointProgram, 'aPosition');
-        gl.enableVertexAttribArray(positionLoc);
-        gl.vertexAttribPointer(positionLoc, 3, gl.FLOAT, false, 0, 0);
+        if (positionLoc >= 0) {
+            gl.enableVertexAttribArray(positionLoc);
+            gl.vertexAttribPointer(positionLoc, 3, gl.FLOAT, false, 0, 0);
+        }
 
         const colorBuffer = gl.createBuffer();
         gl.bindBuffer(gl.ARRAY_BUFFER, colorBuffer);
         gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(colors), gl.STATIC_DRAW);
 
         const colorLoc = gl.getAttribLocation(this.pointProgram, 'aColor');
-        gl.enableVertexAttribArray(colorLoc);
-        gl.vertexAttribPointer(colorLoc, 3, gl.FLOAT, false, 0, 0);
+        if (colorLoc >= 0) {
+            gl.enableVertexAttribArray(colorLoc);
+            gl.vertexAttribPointer(colorLoc, 3, gl.FLOAT, false, 0, 0);
+        }
 
         const pointSizeBuffer = gl.createBuffer();
         gl.bindBuffer(gl.ARRAY_BUFFER, pointSizeBuffer);
         gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(pointSizes), gl.STATIC_DRAW);
 
         const pointSizeLoc = gl.getAttribLocation(this.pointProgram, 'aPointSize');
-        gl.enableVertexAttribArray(pointSizeLoc);
-        gl.vertexAttribPointer(pointSizeLoc, 1, gl.FLOAT, false, 0, 0);
+        if (pointSizeLoc >= 0) {
+            gl.enableVertexAttribArray(pointSizeLoc);
+            gl.vertexAttribPointer(pointSizeLoc, 1, gl.FLOAT, false, 0, 0);
+        }
 
         gl.bindVertexArray(null);
 
@@ -395,16 +401,20 @@ class Renderer {
         gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(positions), gl.STATIC_DRAW);
 
         const positionLoc = gl.getAttribLocation(this.lineProgram, 'aPosition');
-        gl.enableVertexAttribArray(positionLoc);
-        gl.vertexAttribPointer(positionLoc, 3, gl.FLOAT, false, 0, 0);
+        if (positionLoc >= 0) {
+            gl.enableVertexAttribArray(positionLoc);
+            gl.vertexAttribPointer(positionLoc, 3, gl.FLOAT, false, 0, 0);
+        }
 
         const colorBuffer = gl.createBuffer();
         gl.bindBuffer(gl.ARRAY_BUFFER, colorBuffer);
         gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(colors), gl.STATIC_DRAW);
 
         const colorLoc = gl.getAttribLocation(this.lineProgram, 'aColor');
-        gl.enableVertexAttribArray(colorLoc);
-        gl.vertexAttribPointer(colorLoc, 3, gl.FLOAT, false, 0, 0);
+        if (colorLoc >= 0) {
+            gl.enableVertexAttribArray(colorLoc);
+            gl.vertexAttribPointer(colorLoc, 3, gl.FLOAT, false, 0, 0);
+        }
 
         gl.bindVertexArray(null);
 

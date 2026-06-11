@@ -4,19 +4,33 @@
       "id": "ziwei",
       "name": "紫微垣",
       "latinName": "Purple Forbidden Enclosure",
-      "description": "紫微垣位于北天中央，又称中宫，是天帝居住的地方，象征皇宫。",
+      "description": "紫微垣位于北天中央，又称中宫、紫宫，是天帝居住的地方，象征皇宫。包含北极星、北斗等重要星官，共计三十七官。",
       "stars": [
-        { "starId": 35, "role": "北极星" },
+        { "starId": 35, "role": "北极星（帝）" },
         { "starId": 36, "role": "帝星" },
         { "starId": 37, "role": "太子" },
         { "starId": 41, "role": "左枢" },
-        { "starId": 42, "role": "右枢" }
+        { "starId": 42, "role": "右枢" },
+        { "starId": 28, "role": "天枢" },
+        { "starId": 29, "role": "天璇" },
+        { "starId": 30, "role": "天玑" },
+        { "starId": 31, "role": "天权" },
+        { "starId": 32, "role": "玉衡" },
+        { "starId": 33, "role": "开阳" },
+        { "starId": 34, "role": "摇光" }
       ],
       "lines": [
         [35, 36],
         [36, 37],
         [35, 41],
-        [35, 42]
+        [35, 42],
+        [28, 29],
+        [29, 30],
+        [30, 31],
+        [31, 32],
+        [32, 33],
+        [33, 34],
+        [28, 34]
       ],
       "boundary": [
         { "ra": 0, "dec": 90 },
@@ -32,7 +46,7 @@
       "id": "taiwei",
       "name": "太微垣",
       "latinName": "Supreme Palace Enclosure",
-      "description": "太微垣位于紫微垣东北，象征朝廷，是处理政务的地方。",
+      "description": "太微垣位于紫微垣东北，象征朝廷，是天帝处理政务的地方。包含五帝座、三公、九卿等星官，共计二十官。",
       "stars": [
         { "starId": 44, "role": "右垣" },
         { "starId": 20, "role": "五帝座一" }
@@ -53,13 +67,17 @@
       "id": "tianshi",
       "name": "天市垣",
       "latinName": "Heavenly Market Enclosure",
-      "description": "天市垣位于紫微垣东南，象征集贸市场，是天子率诸侯幸都市之所。",
+      "description": "天市垣位于紫微垣东南，象征集贸市场，是天子率诸侯幸都市之所。包含斗、牛、女、虚等星官，共计十九官。",
       "stars": [
         { "starId": 5, "role": "织女" },
-        { "starId": 12, "role": "河鼓二" }
+        { "starId": 12, "role": "河鼓二" },
+        { "starId": 38, "role": "牛郎星" },
+        { "starId": 39, "role": "河鼓三" }
       ],
       "lines": [
-        [5, 12]
+        [5, 12],
+        [12, 38],
+        [38, 39]
       ],
       "boundary": [
         { "ra": 15, "dec": 45 },
@@ -79,12 +97,12 @@
       "latinName": "Horn",
       "mansion": "东方青龙",
       "mansionOrder": 1,
-      "description": "青龙之角，主造化万物。",
+      "description": "角宿为东方青龙七宿之首，青龙之角，主造化万物，主春生。角宿二星为天门，其间为黄道所经，日月五星皆由此出入。",
       "stars": [
         { "starId": 16, "role": "角宿一" }
       ],
       "lines": [],
-      "color": [0.3, 0.9, 0.5],
+      "color": [0.31, 0.89, 0.5],
       "position": { "ra": 13.4, "dec": -11 }
     },
     {
@@ -93,10 +111,10 @@
       "latinName": "Neck",
       "mansion": "东方青龙",
       "mansionOrder": 2,
-      "description": "青龙之颈，主疾病。",
+      "description": "亢宿为青龙之颈，主疾病，主宗庙。亢宿四星如弓，主天子内朝，统摄万物。",
       "stars": [],
       "lines": [],
-      "color": [0.3, 0.9, 0.5],
+      "color": [0.31, 0.89, 0.5],
       "position": { "ra": 14.5, "dec": -5 }
     },
     {
@@ -105,12 +123,12 @@
       "latinName": "Root",
       "mansion": "东方青龙",
       "mansionOrder": 3,
-      "description": "青龙之前蹄，主天时。",
+      "description": "氐宿为青龙之前蹄，主天时，主卿大夫。氐宿四星为天根，主疫气。",
       "stars": [
         { "starId": 50, "role": "氐宿一" }
       ],
       "lines": [],
-      "color": [0.3, 0.9, 0.5],
+      "color": [0.31, 0.89, 0.5],
       "position": { "ra": 14.8, "dec": -16 }
     },
     {
@@ -119,12 +137,12 @@
       "latinName": "Room",
       "mansion": "东方青龙",
       "mansionOrder": 4,
-      "description": "青龙之腹，主布政之官。",
+      "description": "房宿为青龙之腹，主布政之官，主车马。房宿四星为明堂，天子布政之宫。",
       "stars": [
         { "starId": 49, "role": "房宿四" }
       ],
       "lines": [],
-      "color": [0.3, 0.9, 0.5],
+      "color": [0.31, 0.89, 0.5],
       "position": { "ra": 16.0, "dec": -19 }
     },
     {
@@ -133,12 +151,12 @@
       "latinName": "Heart",
       "mansion": "东方青龙",
       "mansionOrder": 5,
-      "description": "青龙之心，天王之位，主天下之赏罚。",
+      "description": "心宿为青龙之心，天王之位，主天下之赏罚。心宿三星，中星为心宿二（天蝎座α），又称大火星，是古代重要的授时星。",
       "stars": [
-        { "starId": 15, "role": "心宿二" }
+        { "starId": 15, "role": "心宿二（大火）" }
       ],
       "lines": [],
-      "color": [0.3, 0.9, 0.5],
+      "color": [0.31, 0.89, 0.5],
       "position": { "ra": 16.5, "dec": -26 }
     },
     {
@@ -147,12 +165,12 @@
       "latinName": "Tail",
       "mansion": "东方青龙",
       "mansionOrder": 6,
-      "description": "青龙之尾，主后宫。",
+      "description": "尾宿为青龙之尾，主后宫，主九子。尾宿九星，为天王之正妃，次妃，及庶子之位。",
       "stars": [
         { "starId": 48, "role": "尾宿五" }
       ],
       "lines": [],
-      "color": [0.3, 0.9, 0.5],
+      "color": [0.31, 0.89, 0.5],
       "position": { "ra": 17.2, "dec": -43 }
     },
     {
@@ -161,12 +179,12 @@
       "latinName": "Winnowing Basket",
       "mansion": "东方青龙",
       "mansionOrder": 7,
-      "description": "青龙之尾末，主口舌，主后妃。",
+      "description": "箕宿为青龙之尾末，主口舌，主后妃，主五谷。箕宿四星形状如簸箕，主风，故又称风伯。",
       "stars": [
         { "starId": 47, "role": "箕宿三" }
       ],
       "lines": [],
-      "color": [0.3, 0.9, 0.5],
+      "color": [0.31, 0.89, 0.5],
       "position": { "ra": 19.6, "dec": -30 }
     },
     {
@@ -175,7 +193,7 @@
       "latinName": "Dipper",
       "mansion": "北方玄武",
       "mansionOrder": 1,
-      "description": "玄武之蛇头，主斟量。",
+      "description": "斗宿为北方玄武七宿之首，玄武之蛇头，主斟量，主寿夭。斗宿六星如斗形，又称南斗六星，主天子寿命，主宰相爵禄。",
       "stars": [
         { "starId": 45, "role": "斗宿四" },
         { "starId": 46, "role": "斗宿六" }
@@ -183,7 +201,7 @@
       "lines": [
         [45, 46]
       ],
-      "color": [0.3, 0.7, 0.9],
+      "color": [0.3, 0.62, 0.9],
       "position": { "ra": 19.0, "dec": -28 }
     },
     {
@@ -192,12 +210,12 @@
       "latinName": "Ox",
       "mansion": "北方玄武",
       "mansionOrder": 2,
-      "description": "玄武之身，主牺牲之事。",
+      "description": "牛宿为玄武之身，主牺牲之事，主道路。牛宿六星如牛形，主养牺牲以供郊祀。",
       "stars": [
-        { "starId": 12, "role": "河鼓二" }
+        { "starId": 12, "role": "河鼓二（牛郎星）" }
       ],
       "lines": [],
-      "color": [0.3, 0.7, 0.9],
+      "color": [0.3, 0.62, 0.9],
       "position": { "ra": 19.8, "dec": 9 }
     },
     {
@@ -206,10 +224,12 @@
       "latinName": "Girl",
       "mansion": "北方玄武",
       "mansionOrder": 3,
-      "description": "玄武之身，主布帛裁制。",
-      "stars": [],
+      "description": "女宿为玄武之身，主布帛裁制，主妇女。女宿四星如婺女，主妇人之职。",
+      "stars": [
+        { "starId": 5, "role": "织女星" }
+      ],
       "lines": [],
-      "color": [0.3, 0.7, 0.9],
+      "color": [0.3, 0.62, 0.9],
       "position": { "ra": 20.5, "dec": -5 }
     },
     {
@@ -218,10 +238,10 @@
       "latinName": "Emptiness",
       "mansion": "北方玄武",
       "mansionOrder": 4,
-      "description": "玄武之身，主冢祀，主哭泣。",
+      "description": "虚宿为玄武之身，主冢祀，主哭泣，主死丧。虚宿二星，主虚堂、庙宇。",
       "stars": [],
       "lines": [],
-      "color": [0.3, 0.7, 0.9],
+      "color": [0.3, 0.62, 0.9],
       "position": { "ra": 21.5, "dec": -5 }
     },
     {
@@ -230,10 +250,10 @@
       "latinName": "Rooftop",
       "mansion": "北方玄武",
       "mansionOrder": 5,
-      "description": "玄武之身，主架屋，主天市。",
+      "description": "危宿为玄武之身，主架屋，主天市，主灾害。危宿三星，主营造宫室。",
       "stars": [],
       "lines": [],
-      "color": [0.3, 0.7, 0.9],
+      "color": [0.3, 0.62, 0.9],
       "position": { "ra": 22.5, "dec": 0 }
     },
     {
@@ -242,10 +262,10 @@
       "latinName": "Encampment",
       "mansion": "北方玄武",
       "mansionOrder": 6,
-      "description": "玄武之身，主宫室。",
+      "description": "室宿为玄武之身，主宫室，主军粮。室宿二星，为营室，主营造。",
       "stars": [],
       "lines": [],
-      "color": [0.3, 0.7, 0.9],
+      "color": [0.3, 0.62, 0.9],
       "position": { "ra": 23.5, "dec": 20 }
     },
     {
@@ -254,10 +274,10 @@
       "latinName": "Wall",
       "mansion": "北方玄武",
       "mansionOrder": 7,
-      "description": "玄武之身，主文章，主图书。",
+      "description": "壁宿为玄武之身，主文章，主图书，主秘府。壁宿二星，主天下文章图书之府。",
       "stars": [],
       "lines": [],
-      "color": [0.3, 0.7, 0.9],
+      "color": [0.3, 0.62, 0.9],
       "position": { "ra": 0.5, "dec": 25 }
     },
     {
@@ -266,10 +286,10 @@
       "latinName": "Legs",
       "mansion": "西方白虎",
       "mansionOrder": 1,
-      "description": "白虎之足，主武库。",
+      "description": "奎宿为西方白虎七宿之首，白虎之足，主武库，主兵事。奎宿十六星如封豕之形，主文章、图书。",
       "stars": [],
       "lines": [],
-      "color": [0.9, 0.5, 0.3],
+      "color": [0.9, 0.45, 0.3],
       "position": { "ra": 1.5, "dec": 35 }
     },
     {
@@ -278,10 +298,10 @@
       "latinName": "Bond",
       "mansion": "西方白虎",
       "mansionOrder": 2,
-      "description": "白虎之身，主苑牧，主牺牲。",
+      "description": "娄宿为白虎之身，主苑牧，主牺牲，主兴兵聚众。娄宿三星，主苑牧、牺牲。",
       "stars": [],
       "lines": [],
-      "color": [0.9, 0.5, 0.3],
+      "color": [0.9, 0.45, 0.3],
       "position": { "ra": 2.5, "dec": 28 }
     },
     {
@@ -290,10 +310,10 @@
       "latinName": "Stomach",
       "mansion": "西方白虎",
       "mansionOrder": 3,
-      "description": "白虎之身，主仓廪。",
+      "description": "胃宿为白虎之身，主仓廪，主五谷，主财货。胃宿三星，主仓廪、积聚。",
       "stars": [],
       "lines": [],
-      "color": [0.9, 0.5, 0.3],
+      "color": [0.9, 0.45, 0.3],
       "position": { "ra": 3.5, "dec": 25 }
     },
     {
@@ -302,10 +322,10 @@
       "latinName": "Hairy Head",
       "mansion": "西方白虎",
       "mansionOrder": 4,
-      "description": "白虎之身，主髦头，主狱事。",
+      "description": "昴宿为白虎之身，主髦头，主狱事，主胡人。昴宿七星（昴星团），主丧狱、胡兵。",
       "stars": [],
       "lines": [],
-      "color": [0.9, 0.5, 0.3],
+      "color": [0.9, 0.45, 0.3],
       "position": { "ra": 3.8, "dec": 24 }
     },
     {
@@ -314,12 +334,12 @@
       "latinName": "Net",
       "mansion": "西方白虎",
       "mansionOrder": 5,
-      "description": "白虎之身，主弋猎。",
+      "description": "毕宿为白虎之身，主弋猎，主边兵，主雨师。毕宿八星如掩兔之毕，主田猎。毕宿五（金牛座α）为其中最亮星。",
       "stars": [
         { "starId": 14, "role": "毕宿五" }
       ],
       "lines": [],
-      "color": [0.9, 0.5, 0.3],
+      "color": [0.9, 0.45, 0.3],
       "position": { "ra": 4.6, "dec": 16 }
     },
     {
@@ -328,10 +348,10 @@
       "latinName": "Turtle Beak",
       "mansion": "西方白虎",
       "mansionOrder": 6,
-      "description": "白虎之口，主军旅。",
+      "description": "觜宿为白虎之口，主军旅，主收敛。觜宿三星，主军旅、财物。",
       "stars": [],
       "lines": [],
-      "color": [0.9, 0.5, 0.3],
+      "color": [0.9, 0.45, 0.3],
       "position": { "ra": 5.5, "dec": 8 }
     },
     {
@@ -340,14 +360,14 @@
       "latinName": "Three Stars",
       "mansion": "西方白虎",
       "mansionOrder": 7,
-      "description": "白虎之身，主斩刈。",
+      "description": "参宿为白虎之身，主斩刈，主刑罚，主权利。参宿七星，中央三星为参宿一至三（猎户腰带），参宿四（左肩）、参宿五（右肩）、参宿七（右足）等皆为明亮恒星。参宿是冬季夜空中最显著的星官之一。",
       "stars": [
-        { "starId": 7, "role": "参宿七" },
-        { "starId": 9, "role": "参宿四" },
-        { "starId": 24, "role": "参宿五" },
-        { "starId": 25, "role": "参宿三" },
-        { "starId": 26, "role": "参宿二" },
-        { "starId": 27, "role": "参宿一" }
+        { "starId": 7, "role": "参宿七（右足）" },
+        { "starId": 9, "role": "参宿四（左肩）" },
+        { "starId": 24, "role": "参宿五（右肩）" },
+        { "starId": 25, "role": "参宿三（腰带左）" },
+        { "starId": 26, "role": "参宿二（腰带中）" },
+        { "starId": 27, "role": "参宿一（腰带右）" }
       ],
       "lines": [
         [24, 9],
@@ -358,7 +378,7 @@
         [7, 24],
         [26, 27]
       ],
-      "color": [0.9, 0.5, 0.3],
+      "color": [0.9, 0.45, 0.3],
       "position": { "ra": 5.7, "dec": 0 }
     },
     {
@@ -367,10 +387,15 @@
       "latinName": "Well",
       "mansion": "南方朱雀",
       "mansionOrder": 1,
-      "description": "朱雀之首，主水事。",
-      "stars": [],
-      "lines": [],
-      "color": [0.9, 0.3, 0.5],
+      "description": "井宿为南方朱雀七宿之首，朱雀之首，主水事，主酒食。井宿八星如井形，主泉水、灌溉。",
+      "stars": [
+        { "starId": 1, "role": "天狼星" },
+        { "starId": 23, "role": "弧矢七" }
+      ],
+      "lines": [
+        [1, 23]
+      ],
+      "color": [0.9, 0.3, 0.45],
       "position": { "ra": 7.0, "dec": 10 }
     },
     {
@@ -379,10 +404,10 @@
       "latinName": "Ghost",
       "mansion": "南方朱雀",
       "mansionOrder": 2,
-      "description": "朱雀之眼，主祠事。",
+      "description": "鬼宿为朱雀之眼，主祠事，主死丧，主疾病。鬼宿四星，主死亡、疾病。其中有积尸气（鬼星团）。",
       "stars": [],
       "lines": [],
-      "color": [0.9, 0.3, 0.5],
+      "color": [0.9, 0.3, 0.45],
       "position": { "ra": 8.5, "dec": 18 }
     },
     {
@@ -391,10 +416,10 @@
       "latinName": "Willow",
       "mansion": "南方朱雀",
       "mansionOrder": 3,
-      "description": "朱雀之喙，主草木。",
+      "description": "柳宿为朱雀之喙，主草木，主厨师，主饮食。柳宿八星如垂柳，主厨食。",
       "stars": [],
       "lines": [],
-      "color": [0.9, 0.3, 0.5],
+      "color": [0.9, 0.3, 0.45],
       "position": { "ra": 9.5, "dec": 12 }
     },
     {
@@ -403,10 +428,12 @@
       "latinName": "Star",
       "mansion": "南方朱雀",
       "mansionOrder": 4,
-      "description": "朱雀之颈，主急事。",
-      "stars": [],
+      "description": "星宿为朱雀之颈，主急事，主衣裳，主文绣。星宿七星，主文绣、衣裳。",
+      "stars": [
+        { "starId": 20, "role": "轩辕十四" }
+      ],
       "lines": [],
-      "color": [0.9, 0.3, 0.5],
+      "color": [0.9, 0.3, 0.45],
       "position": { "ra": 10.5, "dec": 5 }
     },
     {
@@ -415,10 +442,10 @@
       "latinName": "Extended Net",
       "mansion": "南方朱雀",
       "mansionOrder": 5,
-      "description": "朱雀之嗉，主珍宝。",
+      "description": "张宿为朱雀之嗉，主珍宝，主宗庙，主赏赐。张宿六星，主珍宝、宫室。",
       "stars": [],
       "lines": [],
-      "color": [0.9, 0.3, 0.5],
+      "color": [0.9, 0.3, 0.45],
       "position": { "ra": 11.5, "dec": -5 }
     },
     {
@@ -427,10 +454,10 @@
       "latinName": "Wings",
       "mansion": "南方朱雀",
       "mansionOrder": 6,
-      "description": "朱雀之翼，主外夷。",
+      "description": "翼宿为朱雀之翼，主外夷，主蛮夷，主礼乐。翼宿二十二星，主远方、外国。",
       "stars": [],
       "lines": [],
-      "color": [0.9, 0.3, 0.5],
+      "color": [0.9, 0.3, 0.45],
       "position": { "ra": 12.5, "dec": -15 }
     },
     {
@@ -439,10 +466,10 @@
       "latinName": "Chariot",
       "mansion": "南方朱雀",
       "mansionOrder": 7,
-      "description": "朱雀之尾，主风，主车骑。",
+      "description": "轸宿为朱雀之尾，主风，主车骑，主战争。轸宿四星如车轸之形，主车驾、驿传。",
       "stars": [],
       "lines": [],
-      "color": [0.9, 0.3, 0.5],
+      "color": [0.9, 0.3, 0.45],
       "position": { "ra": 13.5, "dec": -20 }
     }
   ]
